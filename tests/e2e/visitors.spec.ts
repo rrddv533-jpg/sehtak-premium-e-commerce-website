@@ -8,6 +8,12 @@ test("opens the menu on a phone and follows it", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 }); await page.goto("/en"); await page.getByRole("button", { name: T("nav.menu") }).click(); const d = page.locator("dialog[open]"); await expect(d).toBeVisible();
   await d.getByRole("link", { name: T("nav.shop"), exact: true }).first().click(); await expect(page).toHaveURL(/\/en\/shop$/); await expect(page.locator("dialog[open]")).toHaveCount(0);
 });
+test("shows every menu word in full on small screens", async ({ page }) => {
+  for (const l of ["en", "ar"]) for (const width of [320, 375, 430, 768]) {
+    await page.setViewportSize({ width, height: 844 }); await page.goto(`/${l}/faq`); await page.locator("header button[aria-haspopup=dialog]").last().click(); const d = page.locator("dialog[open]"); await expect(d).toBeVisible();
+    expect(await d.locator("nav a").evaluateAll((a) => a.filter((x) => x.scrollWidth > x.clientWidth + 1).map((x) => x.textContent)), `${l} at ${width}`).toEqual([]);
+  }
+});
 test("checks a delivery area and takes a request for one we don't serve", async ({ page, sql }) => {
   const p = person(); await page.goto("/en/delivery"); const q = page.getByTestId("area-search"); await q.fill("mansour"); await page.getByRole("button", { name: /Al-Mansour/ }).or(page.getByRole("option", { name: /Al-Mansour/ })).first().click(); await expect(page.getByText(/3,000/).first()).toBeVisible();
   await q.fill("Atlantis Quarter"); const f = page.locator("form:has(#f-area)").first(); await f.locator("#f-area").fill("Atlantis Quarter"); await f.locator("#f-phone").fill(p.phone); await f.locator("button").last().click(); await expect(page.getByText(T("common.sent")).first()).toBeVisible();

@@ -6,7 +6,7 @@
 |---|---|---|
 | Rules: prices, phones, dates, schedules, profit, permissions, translations | 49 | All pass |
 | Database: orders, stock, codes, payments, subscriptions, privacy | 26 | All pass |
-| Real browser: shopping, forms, accounts, dashboard, roles, uploads, accessibility, screen sizes, links | 43 | All pass |
+| Real browser: shopping, forms, accounts, dashboard, roles, uploads, accessibility, screen sizes, links | 44 | All pass |
 | Type check, production build | | Clean, no warnings |
 | Known vulnerabilities in the packages the site runs on | | 0 |
 
@@ -62,6 +62,7 @@ The product page is slightly over the 2.5 s target in this simulation. Checkout 
 - The forgotten-password page promised an email even when email wasn't connected.
 - Screen-reader, contrast and heading errors, and tables that couldn't be scrolled by keyboard.
 - Date controls spilled off small phones in the dashboard.
+- "Subscriptions" was cut off at the edge of the English phone menu.
 
 ## Not tested
 

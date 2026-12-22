@@ -91,7 +91,7 @@ export function Header() {
             </div>
             <nav aria-label={t("nav.main")} className="mt-8 flex-1">
               <ul>{MAIN.map(([k, p], i) => (
-                <li key={p} className="overflow-clip"><Link href={href(p)} onClick={() => setMenu(false)} className="display block py-1.5 text-[clamp(2.5rem,12vw,4rem)] rtl:text-[clamp(2rem,9.5vw,3.2rem)]" style={{ animation: menu ? `rise .7s var(--ease-out-soft) ${i * 60}ms backwards` : undefined }}>{t(k)}</Link></li>
+                <li key={p} className="overflow-clip"><Link href={href(p)} onClick={() => setMenu(false)} className="display block py-1.5 text-[clamp(1.75rem,10.6vw,4rem)] rtl:text-[clamp(2rem,9.5vw,3.2rem)]" style={{ animation: menu ? `rise .7s var(--ease-out-soft) ${i * 60}ms backwards` : undefined }}>{t(k)}</Link></li>
               ))}</ul>
               <ul className="mt-9 grid grid-cols-2 gap-x-6">{MORE.map(([k, p]) => <li key={p}><Link href={href(p)} onClick={() => setMenu(false)} className="block py-2.5 text-lg">{t(k)}</Link></li>)}</ul>
             </nav>
